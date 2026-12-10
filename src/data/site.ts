@@ -49,21 +49,21 @@ export type SiteConfig = {
   };
 };
 
-const fullName = 'Ashish Biswas';
+const fullName = 'Ashikur';
 const email = 'hello@ashikur.info';
 const whatsappNumber = '8801700000000';
 
 export const site: SiteConfig = {
   fullName,
-  firstName: 'Ashish',
-  monogram: 'AB',
-  role: 'Full-Stack Developer & Project Manager',
-  roleShort: 'Full-Stack Web Developer & Project Manager',
+  firstName: 'Ashikur',
+  monogram: 'A',
+  role: 'Full-Stack Developer',
+  roleShort: 'Full-Stack Developer',
   tagline: 'I build fast web apps and practical desktop software to solve real-world problems.',
   headline: { firstLine: 'Building Software That', secondLine: 'Moves', highlight: 'Ideas Forward.' },
   bio: "I'm a passionate Full-Stack Web Developer with experience in building modern, scalable, and user-friendly web applications. I love turning ideas into real-world digital solutions and always strive for excellence in every project I take on.",
   footerBlurb:
-    'Full-Stack Developer & Project Manager engineering fast web applications, dependable desktop software, and scalable backend systems.',
+    'Full-Stack Developer engineering fast web applications, dependable desktop software, and scalable backend systems.',
   url: 'https://ashikur.info',
   email,
   whatsappNumber,
@@ -72,8 +72,8 @@ export const site: SiteConfig = {
   availability: 'Available Worldwide',
   timezone: 'GMT+6',
   responseTime: '< 12 Hours',
-  cvPath: '/cv/Ashish_Biswas_CV.pdf',
-  cvFileName: 'Ashish_Biswas_CV.pdf',
+  cvPath: '/cv/Ashikur_CV.pdf',
+  cvFileName: 'Ashikur_CV.pdf',
   coreStack: ['Next.js', 'React', 'Node.js', 'Python', 'MySQL', 'Supabase'],
   socials: [
     { key: 'github', label: 'GitHub', href: 'https://github.com/' },
@@ -83,9 +83,9 @@ export const site: SiteConfig = {
     { key: 'email', label: 'Email', href: `mailto:${email}` },
   ],
   seo: {
-    title: `AB. — ${fullName} | Full-Stack Developer & Project Manager`,
-    description: `${fullName} — Full-Stack Developer & Project Manager building fast web applications, dependable desktop software, and scalable backend systems. Based in Khulna, Bangladesh, available worldwide.`,
-    ogTitle: `${fullName} | Full-Stack Developer & Project Manager`,
+    title: `${fullName} | Full-Stack Developer`,
+    description: `${fullName} — Full-Stack Developer building fast web applications, dependable desktop software, and scalable backend systems. Based in Khulna, Bangladesh, available worldwide.`,
+    ogTitle: `${fullName} | Full-Stack Developer`,
     ogDescription:
       'Fast web apps and practical desktop software that move ideas forward. React, Next.js, Node.js, Python, MySQL & Supabase.',
   },
