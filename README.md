@@ -25,7 +25,7 @@ npm run preview    # serve dist/ locally
 | Strengths, stats, principles, services, footer capabilities | `src/data/content.ts` |
 | Contact recipient / sender / rate limits / allowed origins | top of `public/contact.php` (`$TO_EMAIL`, `$FROM_EMAIL`, …) |
 | Domain in HTTPS redirect, robots, sitemap | `public/.htaccess`, `public/robots.txt`, `public/sitemap.xml` |
-| CV download | put the PDF at `public/cv/Ashish_Biswas_CV.pdf` (or change `cvPath`) |
+| CV download | put the PDF at `public/cv/Ashikur_CV.pdf` (or change `cvPath`) |
 
 Optional: set `VITE_CONTACT_ENDPOINT` in `.env` to post the form somewhere other than `/contact.php`.
 
