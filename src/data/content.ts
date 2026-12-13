@@ -9,7 +9,7 @@ import {
   Clock,
   Folder,
   UsersRound,
-  Heart,
+  BadgeCheck,
   Monitor,
   RefreshCw,
 } from 'lucide-react';
@@ -28,10 +28,10 @@ export const strengths: Strength[] = [
 export type Stat = { value: number; suffix: string; label: string; icon: LucideIcon };
 
 export const stats: Stat[] = [
-  { value: 2, suffix: '+', label: 'Years Experience', icon: Clock },
-  { value: 10, suffix: '+', label: 'Projects Completed', icon: Folder },
+  { value: 4, suffix: '+', label: 'Years Experience', icon: Clock },
+  { value: 99, suffix: '+', label: 'Projects Completed', icon: Folder },
   { value: 1, suffix: '+', label: 'Team Managed', icon: UsersRound },
-  { value: 100, suffix: '%', label: 'Client Satisfaction', icon: Heart },
+  { value: 95, suffix: '%', label: 'Success Rate', icon: BadgeCheck },
 ];
 
 export type Principle = { title: string; description: string };

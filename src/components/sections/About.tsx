@@ -57,10 +57,20 @@ export const About = () => {
       <div className="site-container space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
           <Reveal className="lg:col-span-4">
-            <div className="relative aspect-square max-w-[330px] mx-auto rounded-2xl glass-card dot-grid flex items-center justify-center">
-              <span className="font-extrabold text-6xl sm:text-7xl tracking-tight text-primary select-none" aria-hidden="true">
-                {site.monogram}
-              </span>
+            <div className="relative aspect-square max-w-[330px] mx-auto">
+              <div className="absolute inset-0 rounded-2xl glass-card dot-grid translate-x-3 translate-y-3" aria-hidden="true" />
+              <picture>
+                <source srcSet="/images/ashikur-portrait.webp" type="image/webp" />
+                <img
+                  src="/images/ashikur-portrait.jpg"
+                  alt={`Portrait of ${site.fullName}`}
+                  width={720}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                  className="relative w-full h-full object-cover object-top rounded-2xl border border-subtle shadow-(--shadow-card)"
+                />
+              </picture>
               <div
                 className="absolute -bottom-3 -right-3 w-12 h-12 rounded-xl glass-card flex items-center justify-center font-mono text-sm font-semibold text-accent"
                 aria-hidden="true"

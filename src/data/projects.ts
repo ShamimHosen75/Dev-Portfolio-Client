@@ -1,4 +1,4 @@
-export type ProjectCategory = 'web' | 'desktop';
+export type ProjectCategory = 'wordpress' | 'react';
 export type ProjectFilter = 'all' | ProjectCategory;
 
 export type Project = {
@@ -6,71 +6,97 @@ export type Project = {
   category: ProjectCategory;
   description: string;
   stack: string[];
-  /** Tailwind gradient stops for the preview header. */
-  accent: string;
-  /** Optional links — when omitted, the button shows a "coming soon" toast. */
-  liveUrl?: string;
-  sourceUrl?: string;
+  /** Public URL of the live site. Opens from the "Live Demo" link. */
+  liveUrl: string;
+  /**
+   * Full-page screenshot of the site (tall image, ~800px wide). The card scrolls
+   * through it on hover / tap. Regenerate with `npm run capture:previews`.
+   */
+  image: string;
 };
 
 export const projectCategoryLabels: Record<ProjectCategory, string> = {
-  web: 'Full Stack Web',
-  desktop: 'Desktop Software',
+  wordpress: 'WordPress',
+  react: 'React / Next.js',
 };
 
 export const projectFilters: { id: ProjectFilter; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'web', label: 'Full Stack Web' },
-  { id: 'desktop', label: 'Desktop Software' },
+  { id: 'wordpress', label: 'WordPress' },
+  { id: 'react', label: 'React / Next.js' },
 ];
 
 export const projects: Project[] = [
   {
-    title: 'Hotel PMS & POS Suite',
-    category: 'web',
+    title: 'Ucentic',
+    category: 'wordpress',
     description:
-      'End-to-end property management and point-of-sale platform with room availability, guest billing, and staff role controls.',
-    stack: ['Next.js', 'Node.js', 'MySQL', 'Tailwind CSS'],
-    accent: 'from-sky-500/20 to-blue-600/10',
+      'Corporate site for a Munich-based solutions partner, presenting smart manufacturing, smart city, healthcare and fintech offerings to B2B and government clients.',
+    stack: ['WordPress', 'Corporate Site', 'GDPR Consent', 'SEO'],
+    liveUrl: 'https://www.ucentic.com/',
+    image: '/projects/ucentic.jpg',
   },
   {
-    title: 'SaaS Analytics Dashboard',
-    category: 'web',
+    title: 'Dan Remon Coaching',
+    category: 'wordpress',
     description:
-      'Real-time revenue, retention, and cohort tracking dashboard built with responsive charts and Supabase authentication.',
-    stack: ['React', 'Next.js', 'Supabase', 'TypeScript'],
-    accent: 'from-blue-500/20 to-indigo-600/10',
+      'Personal brand and membership site for a performance coach, with a lead-magnet scorecard, newsletter signup, coaching programs and corporate workshops.',
+    stack: ['WordPress', 'Membership', 'Newsletter', 'Meta Pixel'],
+    liveUrl: 'https://danremon.com/',
+    image: '/projects/danremon.jpg',
   },
   {
-    title: 'E-Commerce Operations Portal',
-    category: 'web',
+    title: 'CERTE Global',
+    category: 'wordpress',
     description:
-      'Multi-warehouse order fulfillment and vendor management web app with automated invoice generation and stock alerts.',
-    stack: ['Next.js', 'Node.js', 'MySQL'],
-    accent: 'from-cyan-500/20 to-sky-600/10',
+      'Bilingual English / Arabic site for a London consulting and training firm, covering certification courses, success stories and a digital assessment platform.',
+    stack: ['WordPress', 'Elementor', 'WPML', 'Cloudflare'],
+    liveUrl: 'https://certe.com/en/',
+    image: '/projects/certe.jpg',
   },
   {
-    title: 'Inventory & Billing Desktop App',
-    category: 'desktop',
+    title: 'Healing Hearts Home Care',
+    category: 'wordpress',
     description:
-      'Fast offline-first retail inventory and POS billing desktop utility with barcode lookup and printable PDF receipts.',
-    stack: ['Python', 'Tkinter', 'SQLite'],
-    accent: 'from-sky-400/20 to-blue-500/10',
+      'Local service site for a North Carolina home care agency, with care services, office locations, Google reviews and clear contact paths for families.',
+    stack: ['WordPress', 'Elementor', 'WooCommerce', 'Local SEO'],
+    liveUrl: 'https://healingheartshc.com/',
+    image: '/projects/healingheartshc.jpg',
   },
   {
-    title: 'Automated Backup & File Manager GUI',
-    category: 'desktop',
+    title: 'Toronto Security Company',
+    category: 'wordpress',
     description:
-      'Scheduled local & cloud archive utility with incremental diffing, integrity checks, and clean desktop status notifications.',
-    stack: ['Python', 'Tkinter', 'SQLite'],
-    accent: 'from-indigo-500/20 to-sky-500/10',
+      'Lead-generation site for a licensed Toronto security firm, with service pages for guards, events, construction, close protection and investigations.',
+    stack: ['WordPress', 'Elementor', 'Local SEO', 'Schema'],
+    liveUrl: 'https://www.torontosecuritycompany.ca/',
+    image: '/projects/torontosecurity.jpg',
   },
   {
-    title: 'Client Project Tracker Web App',
-    category: 'web',
+    title: 'BetterHand Community',
+    category: 'react',
     description:
-      'Lightweight client portal for tracking sprint milestones, deliverable approvals, and transparent weekly progress logs.',
-    stack: ['React', 'Tailwind CSS', 'Supabase'],
-    accent: 'from-blue-400/20 to-cyan-500/10',
+      'Community platform front end built as a fast single-page React app, with a responsive layout and social sharing metadata.',
+    stack: ['React', 'Single-Page App', 'Responsive UI'],
+    liveUrl: 'https://betterhandcommunity.com/',
+    image: '/projects/betterhandcommunity.jpg',
+  },
+  {
+    title: 'Lumeo',
+    category: 'react',
+    description:
+      'Product site for a brand studio that turns one sentence into on-brand posts, cards and stories in many sizes and languages.',
+    stack: ['Next.js', 'React', 'SaaS Landing', 'Multilingual'],
+    liveUrl: 'https://lumeo.technology/',
+    image: '/projects/lumeo.jpg',
+  },
+  {
+    title: 'United Watch Mart',
+    category: 'react',
+    description:
+      'E-commerce store for watches in Bangladesh, with a brand catalog, interactive watch anatomy section, and cash on delivery, bKash and Nagad checkout.',
+    stack: ['Next.js', 'React', 'E-commerce', 'bKash / Nagad'],
+    liveUrl: 'https://www.unitedwatchmart.com/',
+    image: '/projects/unitedwatchmart.jpg',
   },
 ];
