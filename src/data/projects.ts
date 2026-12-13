@@ -6,11 +6,15 @@ export type Project = {
   category: ProjectCategory;
   description: string;
   stack: string[];
-  /** Tailwind gradient stops for the preview header. */
+  /** Tailwind gradient stops shown behind the preview image. */
   accent: string;
-  /** Optional links — when omitted, the button shows a "coming soon" toast. */
+  /**
+   * Preview image shown at the top of the card (16:10 works best, e.g. 1280×800).
+   * Drop a real screenshot into public/projects/ and point this at it.
+   */
+  image: string;
+  /** Optional link — when omitted, the button shows an "available on request" toast. */
   liveUrl?: string;
-  sourceUrl?: string;
 };
 
 export const projectCategoryLabels: Record<ProjectCategory, string> = {
@@ -32,6 +36,7 @@ export const projects: Project[] = [
       'End-to-end property management and point-of-sale platform with room availability, guest billing, and staff role controls.',
     stack: ['Next.js', 'Node.js', 'MySQL', 'Tailwind CSS'],
     accent: 'from-sky-500/20 to-blue-600/10',
+    image: '/projects/hotel-pms-pos.svg',
   },
   {
     title: 'SaaS Analytics Dashboard',
@@ -40,6 +45,7 @@ export const projects: Project[] = [
       'Real-time revenue, retention, and cohort tracking dashboard built with responsive charts and Supabase authentication.',
     stack: ['React', 'Next.js', 'Supabase', 'TypeScript'],
     accent: 'from-blue-500/20 to-indigo-600/10',
+    image: '/projects/saas-analytics.svg',
   },
   {
     title: 'E-Commerce Operations Portal',
@@ -48,6 +54,7 @@ export const projects: Project[] = [
       'Multi-warehouse order fulfillment and vendor management web app with automated invoice generation and stock alerts.',
     stack: ['Next.js', 'Node.js', 'MySQL'],
     accent: 'from-cyan-500/20 to-sky-600/10',
+    image: '/projects/ecommerce-ops.svg',
   },
   {
     title: 'Inventory & Billing Desktop App',
@@ -56,6 +63,7 @@ export const projects: Project[] = [
       'Fast offline-first retail inventory and POS billing desktop utility with barcode lookup and printable PDF receipts.',
     stack: ['Python', 'Tkinter', 'SQLite'],
     accent: 'from-sky-400/20 to-blue-500/10',
+    image: '/projects/inventory-billing.svg',
   },
   {
     title: 'Automated Backup & File Manager GUI',
@@ -64,6 +72,7 @@ export const projects: Project[] = [
       'Scheduled local & cloud archive utility with incremental diffing, integrity checks, and clean desktop status notifications.',
     stack: ['Python', 'Tkinter', 'SQLite'],
     accent: 'from-indigo-500/20 to-sky-500/10',
+    image: '/projects/backup-manager.svg',
   },
   {
     title: 'Client Project Tracker Web App',
@@ -72,5 +81,6 @@ export const projects: Project[] = [
       'Lightweight client portal for tracking sprint milestones, deliverable approvals, and transparent weekly progress logs.',
     stack: ['React', 'Tailwind CSS', 'Supabase'],
     accent: 'from-blue-400/20 to-cyan-500/10',
+    image: '/projects/project-tracker.svg',
   },
 ];

@@ -19,7 +19,7 @@ npm run preview    # serve dist/ locally
 | --- | --- |
 | Name, monogram, tagline, domain, email, WhatsApp, location, socials, CV path, SEO/OG text | `src/data/site.ts` (also injected into `index.html` at build time) |
 | Skills, pillars, ecosystem tools | `src/data/skills.ts` |
-| Projects (add `liveUrl` / `sourceUrl` to activate the buttons) | `src/data/projects.ts` |
+| Projects (add `liveUrl` to activate Live Demo; swap preview images in `public/projects/` and update `image`) | `src/data/projects.ts` |
 | Delivery process steps | `src/data/process.ts` |
 | Testimonials | `src/data/testimonials.ts` |
 | Strengths, stats, principles, services, footer capabilities | `src/data/content.ts` |

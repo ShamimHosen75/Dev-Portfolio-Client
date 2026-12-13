@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from 'react';
-import { ArrowUpRight, Code2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { projectCategoryLabels, projectFilters, projects, type Project, type ProjectFilter } from '../../data/projects';
 import { useToast } from '../../context/ToastContext';
 import { Reveal } from '../ui/Reveal';
@@ -8,38 +8,32 @@ import { SectionHeading } from '../ui/SectionHeading';
 const ProjectCard = ({ project }: { project: Project }) => {
   const { showToast } = useToast();
 
-  const linkProps = (url: string | undefined, kind: 'Live Demo' | 'Source Code') =>
-    url
-      ? { href: url, target: '_blank', rel: 'noopener noreferrer' }
-      : {
-          href: '#projects',
-          onClick: (e: MouseEvent<HTMLAnchorElement>) => {
-            e.preventDefault();
-            showToast(kind, `The ${kind.toLowerCase()} for ${project.title} is available on request.`);
-          },
-        };
+  const liveLinkProps = project.liveUrl
+    ? { href: project.liveUrl, target: '_blank', rel: 'noopener noreferrer' }
+    : {
+        href: '#projects',
+        onClick: (e: MouseEvent<HTMLAnchorElement>) => {
+          e.preventDefault();
+          showToast('Live Demo', `The live demo for ${project.title} is available on request.`);
+        },
+      };
 
   return (
-    <article className="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between h-full">
+    <article className="group glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between h-full">
       <div>
-        <div
-          className={`h-32 bg-linear-to-br ${project.accent} border-b border-subtle p-4 flex flex-col justify-between relative overflow-hidden`}
-          aria-hidden="true"
-        >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-sky-400/60" />
-              <span className="w-2 h-2 rounded-full bg-blue-400/40" />
-              <span className="w-2 h-2 rounded-full bg-slate-400/30" />
-            </div>
-            <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full pill-neutral text-accent uppercase">
-              {projectCategoryLabels[project.category]}
-            </span>
-          </div>
-          <div className="grid grid-cols-3 gap-2 opacity-70">
-            <div className="h-8 rounded-lg bg-sky-400/10 border border-sky-400/15" />
-            <div className="h-8 rounded-lg bg-sky-400/10 border border-sky-400/15 col-span-2" />
-          </div>
+        <div className={`relative aspect-16/10 overflow-hidden border-b border-subtle bg-linear-to-br ${project.accent}`}>
+          <img
+            src={project.image}
+            alt={`${project.title} preview`}
+            loading="lazy"
+            decoding="async"
+            width={640}
+            height={400}
+            className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+          <span className="absolute top-3 right-3 font-mono text-[10px] px-2.5 py-0.5 rounded-full pill-neutral text-accent uppercase backdrop-blur-sm">
+            {projectCategoryLabels[project.category]}
+          </span>
         </div>
 
         <div className="p-6 space-y-3">
@@ -55,15 +49,9 @@ const ProjectCard = ({ project }: { project: Project }) => {
         </div>
       </div>
 
-      <div className="px-6 py-4 border-t border-subtle flex items-center gap-5 text-xs font-medium">
-        <a {...linkProps(project.liveUrl, 'Live Demo')} className="inline-flex items-center gap-1 text-accent hover:underline">
+      <div className="px-6 py-4 border-t border-subtle flex items-center text-xs font-medium">
+        <a {...liveLinkProps} className="inline-flex items-center gap-1 text-accent hover:underline">
           Live Demo <ArrowUpRight className="w-3.5 h-3.5" />
-        </a>
-        <a
-          {...linkProps(project.sourceUrl, 'Source Code')}
-          className="inline-flex items-center gap-1 text-secondary hover:text-primary transition"
-        >
-          <Code2 className="w-3.5 h-3.5" /> Source Code
         </a>
       </div>
     </article>
