@@ -76,8 +76,8 @@ export const projects: Project[] = [
     title: 'BetterHand Community',
     category: 'react',
     description:
-      'Community platform front end built as a fast single-page React app, with a responsive layout and social sharing metadata.',
-    stack: ['React', 'Single-Page App', 'Responsive UI'],
+      'Home care services site with a warm, modern design, promo announcement bar, service pages, careers and an online referral form.',
+    stack: ['React', 'Single-Page App', 'Responsive UI', 'Referral Form'],
     liveUrl: 'https://betterhandcommunity.com/',
     image: '/projects/betterhandcommunity.jpg',
   },
