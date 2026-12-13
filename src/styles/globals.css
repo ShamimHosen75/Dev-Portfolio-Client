@@ -613,3 +613,56 @@
     transform: translateX(-50%);
   }
 }
+
+/* ── Project cards: full-page "website scroll" preview ───────────────── */
+.scroll-preview-img {
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.scroll-preview[data-active] .scroll-preview-img,
+.scroll-preview:focus-visible .scroll-preview-img {
+  transform: translate3d(0, calc(-1 * var(--scroll-distance, 0px)), 0);
+  transition-duration: var(--scroll-duration, 6s);
+  transition-timing-function: linear;
+}
+.scroll-preview-hint {
+  transition: opacity 0.3s ease;
+}
+.scroll-preview[data-active] .scroll-preview-hint,
+.scroll-preview:focus-visible .scroll-preview-hint {
+  opacity: 0;
+}
+.scroll-preview .hint-hover {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .scroll-preview:hover .scroll-preview-img {
+    transform: translate3d(0, calc(-1 * var(--scroll-distance, 0px)), 0);
+    transition-duration: var(--scroll-duration, 6s);
+    transition-timing-function: linear;
+  }
+  .scroll-preview:hover .scroll-preview-hint {
+    opacity: 0;
+  }
+  .scroll-preview .hint-hover {
+    display: inline;
+  }
+  .scroll-preview .hint-tap {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No auto-scroll: let people scroll the screenshot themselves instead. */
+  .scroll-preview {
+    overflow-y: auto;
+  }
+  .scroll-preview .scroll-preview-img {
+    position: static;
+    transform: none !important;
+    transition: none;
+  }
+  .scroll-preview-hint {
+    display: none;
+  }
+}

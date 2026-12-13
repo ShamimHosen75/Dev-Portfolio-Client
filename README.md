@@ -19,7 +19,7 @@ npm run preview    # serve dist/ locally
 | --- | --- |
 | Name, monogram, tagline, domain, email, WhatsApp, location, socials, CV path, SEO/OG text | `src/data/site.ts` (also injected into `index.html` at build time) |
 | Skills, pillars, ecosystem tools | `src/data/skills.ts` |
-| Projects (add `liveUrl` to activate Live Demo; swap preview images in `public/projects/` and update `image`) | `src/data/projects.ts` |
+| Projects (title, description, tags, `liveUrl`, screenshot path) | `src/data/projects.ts` |
 | Delivery process steps | `src/data/process.ts` |
 | Testimonials | `src/data/testimonials.ts` |
 | Strengths, stats, principles, services, footer capabilities | `src/data/content.ts` |
@@ -28,6 +28,18 @@ npm run preview    # serve dist/ locally
 | CV download | put the PDF at `public/cv/Ashikur_CV.pdf` (or change `cvPath`) |
 
 Optional: set `VITE_CONTACT_ENDPOINT` in `.env` to post the form somewhere other than `/contact.php`.
+
+## Project preview screenshots
+
+Each project card scrolls through a full-page screenshot of the live site on hover (tap on mobile). The screenshots live in `public/projects/` and are generated from the `liveUrl` values in `src/data/projects.ts`:
+
+```bash
+npm i --no-save playwright && npx playwright install chromium
+npm run capture:previews              # all projects
+npm run capture:previews -- lumeo     # just one
+```
+
+Until a screenshot exists, the card shows the site's domain as a placeholder.
 
 ## Deploy to Web Host BD cPanel
 
