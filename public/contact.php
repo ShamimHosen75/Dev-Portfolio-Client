@@ -19,7 +19,11 @@ $TO_EMAIL   = 'mashikurr11@gmail.com';      // Where inquiries are delivered
 $FROM_EMAIL = 'noreply@ashikur.info';    // Must be a mailbox/domain on THIS server (SPF/DKIM)
 $FROM_NAME  = 'ashikur.info Portfolio';
 $SUBJECT_PREFIX = '[Portfolio] New inquiry from';
-$ALLOWED_ORIGINS = ['https://ashikur.info', 'https://www.ashikur.info'];
+$ALLOWED_ORIGINS = [
+    'https://ashikur.info', 'https://www.ashikur.info',
+    // http:// kept so the form still works before AutoSSL issues a real certificate
+    'http://ashikur.info', 'http://www.ashikur.info',
+];
 
 $RATE_LIMIT_MAX     = 5;     // max submissions...
 $RATE_LIMIT_WINDOW  = 3600;  // ...per IP per this many seconds
