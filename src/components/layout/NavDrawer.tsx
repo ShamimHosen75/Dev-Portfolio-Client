@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRight, X } from 'lucide-react';
-import { drawerNavItems, site } from '../../data/site';
+import { drawerNavItems, site, whatsappHref } from '../../data/site';
 import { Monogram } from '../ui/Monogram';
 
 type NavDrawerProps = {
@@ -85,6 +85,14 @@ export const NavDrawer = ({ open, onClose, activeId }: NavDrawerProps) => {
             <p className="font-mono text-[11px] text-accent">DIRECT CONTACT</p>
             <a href={`mailto:${site.email}`} className="block text-secondary hover:text-accent transition">
               {site.email}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-secondary hover:text-accent transition"
+            >
+              WhatsApp: {site.whatsappDisplay}
             </a>
             <p>{site.location} · Remote Worldwide</p>
           </div>

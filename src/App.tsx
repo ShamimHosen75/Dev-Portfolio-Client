@@ -12,6 +12,7 @@ import { Projects } from './components/sections/Projects';
 import { Process } from './components/sections/Process';
 import { Testimonials } from './components/sections/Testimonials';
 import { Contact } from './components/sections/Contact';
+import { WhatsAppFab } from './components/ui/WhatsAppFab';
 
 export const App = () => (
   <ThemeProvider>
@@ -30,6 +31,7 @@ export const App = () => (
         <Contact />
       </main>
       <Footer />
+      <WhatsAppFab />
     </ToastProvider>
   </ThemeProvider>
 );
