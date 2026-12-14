@@ -76,7 +76,7 @@ export const Footer = () => {
         {/* 4-column executive grid */}
         <div className="py-14 grid sm:grid-cols-2 lg:grid-cols-12 gap-10 border-b border-subtle">
           <div className="lg:col-span-4 space-y-4">
-            <a href="#top" className="text-2xl inline-block" aria-label="Back to top">
+            <a href="#top" className="text-3xl inline-block" aria-label="Back to top">
               <Monogram />
             </a>
             <p className="text-sm text-secondary leading-relaxed max-w-sm">{site.footerBlurb}</p>

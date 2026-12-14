@@ -59,7 +59,7 @@ const whatsappDisplay = '+880 1912-921352';
 export const site: SiteConfig = {
   fullName,
   firstName: 'Ashikur',
-  monogram: 'A',
+  monogram: 'AK',
   role: 'Full-Stack Developer',
   roleShort: 'Full-Stack Developer',
   tagline: 'I build fast web apps and practical desktop software to solve real-world problems.',
