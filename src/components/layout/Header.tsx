@@ -19,7 +19,7 @@ export const Header = () => {
     <>
       <header className="fixed top-0 inset-x-0 z-40 glass-nav">
         <div className="site-container h-16 flex items-center justify-between gap-4">
-          <a href="#top" className="text-xl shrink-0" aria-label="Back to top">
+          <a href="#top" className="text-2xl shrink-0" aria-label="Back to top">
             <Monogram />
           </a>
 

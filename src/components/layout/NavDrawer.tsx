@@ -48,7 +48,7 @@ export const NavDrawer = ({ open, onClose, activeId }: NavDrawerProps) => {
       >
         <div>
           <div className="flex items-center justify-between pb-5 border-b border-subtle">
-            <Monogram className="text-lg" />
+            <Monogram className="text-xl" />
             <button
               ref={closeBtnRef}
               type="button"
