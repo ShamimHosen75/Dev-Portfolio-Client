@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react';
-import { navItems, site } from '../../data/site';
+import { navItems, site, whatsappHref } from '../../data/site';
 import { footerCapabilities } from '../../data/content';
 import { useToast } from '../../context/ToastContext';
 import { useDownloadCv } from '../../hooks/useDownloadCv';
@@ -8,7 +8,7 @@ import { copyToClipboard } from '../../lib/clipboard';
 import { scrollToTop } from '../../lib/scroll';
 import { Monogram } from '../ui/Monogram';
 import { PulseDot } from '../ui/PulseDot';
-import { SocialIcon } from '../ui/BrandIcons';
+import { SocialIcon, WhatsAppIcon } from '../ui/BrandIcons';
 
 const isExternal = (href: string) => href.startsWith('http');
 
@@ -128,6 +128,19 @@ export const Footer = () => {
           <div className="lg:col-span-3 space-y-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary font-semibold">Direct Connect</p>
             <CopyEmailButton />
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Chat on WhatsApp at ${site.whatsappDisplay}`}
+              className="w-full glass-card glass-card-hover rounded-xl px-4 py-3 flex items-center justify-between gap-2"
+            >
+              <span className="inline-flex items-center gap-2 min-w-0">
+                <WhatsAppIcon className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span className="font-mono text-xs text-primary truncate">{site.whatsappDisplay}</span>
+              </span>
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded-md pill-neutral text-accent shrink-0">Chat</span>
+            </a>
             <div className="flex items-center gap-2 text-xs text-secondary">
               <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
               <span>
@@ -152,7 +165,7 @@ export const Footer = () => {
         </div>
 
         {/* Bottom utility bar */}
-        <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <div className="pt-6 pb-24 sm:pb-6 sm:pr-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
           <p>
             © {year} {site.fullName}. All rights reserved.
           </p>

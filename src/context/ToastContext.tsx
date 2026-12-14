@@ -62,7 +62,7 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
     <ToastContext.Provider value={value}>
       {children}
       <div
-        className="fixed bottom-6 right-6 z-[60] flex flex-col gap-2.5 pointer-events-none"
+        className="fixed bottom-24 right-6 z-[60] flex flex-col gap-2.5 pointer-events-none"
         role="status"
         aria-live="polite"
       >

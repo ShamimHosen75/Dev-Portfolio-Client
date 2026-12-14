@@ -15,7 +15,7 @@
  * ----------------------------------------------------------------------------
  *  CONFIGURE THESE:
  */
-$TO_EMAIL   = 'hello@ashikur.info';      // Where inquiries are delivered
+$TO_EMAIL   = 'mashikurr11@gmail.com';      // Where inquiries are delivered
 $FROM_EMAIL = 'noreply@ashikur.info';    // Must be a mailbox/domain on THIS server (SPF/DKIM)
 $FROM_NAME  = 'ashikur.info Portfolio';
 $SUBJECT_PREFIX = '[Portfolio] New inquiry from';

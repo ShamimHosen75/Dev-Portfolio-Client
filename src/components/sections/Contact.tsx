@@ -1,9 +1,10 @@
 import { useId, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
-import { ArrowUpRight, Loader2, Mail, MessageCircle, Send } from 'lucide-react';
+import { ArrowUpRight, Loader2, Mail, Send } from 'lucide-react';
 import { mailtoHref, site, whatsappHref } from '../../data/site';
 import { useToast } from '../../context/ToastContext';
 import { LIMITS, submitContact, validateContact, type ContactErrors, type ContactPayload } from '../../lib/contact';
 import { Reveal } from '../ui/Reveal';
+import { WhatsAppIcon } from '../ui/BrandIcons';
 import { PulseDot } from '../ui/PulseDot';
 import { SectionHeading } from '../ui/SectionHeading';
 
@@ -118,11 +119,11 @@ export const Contact = () => {
               >
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-lg pill-neutral flex items-center justify-center text-accent">
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <WhatsAppIcon className="w-4 h-4" />
                   </div>
                   <div>
                     <span className="block text-sm font-medium text-primary">WhatsApp</span>
-                    <span className="block text-xs text-muted">Quick project chat</span>
+                    <span className="block text-xs text-muted">{site.whatsappDisplay}</span>
                   </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-accent" aria-hidden="true" />

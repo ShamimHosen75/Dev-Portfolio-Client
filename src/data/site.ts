@@ -31,6 +31,8 @@ export type SiteConfig = {
   email: string;
   /** WhatsApp number in international format, digits only (e.g. 8801XXXXXXXXX). */
   whatsappNumber: string;
+  /** Human-readable WhatsApp number shown on the site. */
+  whatsappDisplay: string;
   phonePlaceholder: string;
   location: string;
   availability: string;
@@ -50,8 +52,9 @@ export type SiteConfig = {
 };
 
 const fullName = 'Ashikur';
-const email = 'hello@ashikur.info';
-const whatsappNumber = '8801700000000';
+const email = 'mashikurr11@gmail.com';
+const whatsappNumber = '8801912921352';
+const whatsappDisplay = '+880 1912-921352';
 
 export const site: SiteConfig = {
   fullName,
@@ -67,6 +70,7 @@ export const site: SiteConfig = {
   url: 'https://ashikur.info',
   email,
   whatsappNumber,
+  whatsappDisplay,
   phonePlaceholder: '+880 1XXX-XXXXXX',
   location: 'Khulna, Bangladesh',
   availability: 'Available Worldwide',
